@@ -1,0 +1,46 @@
+#spring.application.name=apiGateway
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/,http://localhost:8762/eureka/,http://localhost:8763/eureka/
+
+server:
+  port: 8085
+
+
+spring:
+    application:
+        name: apiGateway
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    issuer-uri: http://localhost:8080/realms/microservice-learning
+    cloud:
+        gateway:
+            discovery:
+              locator:
+                enabled: true          # Enable service discovery
+                lower-case-service-id: true  # Make routes case-insensitive
+            mvc:
+              routes:
+                - id: order-service
+                  uri: lb://order-service
+                  predicates:
+                    - Path=/api/orders/**
+
+                - id: product-service
+                  uri: http://localhost:8081   # Direct URL to product-service because we are not using client side Load Balancing here
+                  predicates:
+                    - Path=/api/products/**
+
+                - id: inventory-service
+                  uri: http://localhost:8083   # Direct URL to inventory-service because we are not using client side Load Balancing here
+                  predicates:
+                    - Path=/api/inventory/**
+
+
+
+

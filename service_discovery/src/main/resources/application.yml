@@ -1,0 +1,18 @@
+
+server:
+  port: ${ENV_PORT:8761}  # Default port is 8761, can be overridden by environment variable PORT
+
+spring:
+  application:
+    name: service_discovery
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_PEERS}
+  server:
+    enable-self-preservation: false
